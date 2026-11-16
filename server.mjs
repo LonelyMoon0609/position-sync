@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 import { api, prune } from './api.mjs';
 import { headers } from './headers.mjs';
 
-const data = resolve(process.env.POSITION_DB || fileURLToPath(new URL('./data/positions.sqlite', import.meta.url)));
+const defaultDb = process.platform === 'win32' && process.env.LOCALAPPDATA
+  ? resolve(process.env.LOCALAPPDATA, 'PositionSyncService', 'positions.sqlite')
+  : fileURLToPath(new URL('./data/positions.sqlite', import.meta.url));
+const data = resolve(process.env.POSITION_DB || defaultDb);
 const web = resolve(fileURLToPath(new URL('./web', import.meta.url)));
 mkdirSync(dirname(data), { recursive: true });
 const sqlite = new DatabaseSync(data);

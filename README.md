@@ -26,7 +26,7 @@
 node server.mjs
 ```
 
-本机地址是 `http://127.0.0.1:8787`，数据库路径默认为 `data/positions.sqlite`。进程启动时清理过期历史，运行中每分钟清理。浏览器与 Windows 客户端都可用本机地址测试。
+本机地址是 `http://127.0.0.1:8787`，Windows 默认数据库位于 `%LOCALAPPDATA%/PositionSyncService/positions.sqlite`。其他平台默认为 `data/positions.sqlite`。进程启动时清理过期历史，运行中每分钟清理。浏览器与 Windows 客户端都可用本机地址测试。
 
 跨设备使用时，把这个服务放在所有设备都可以访问的 HTTPS 域名下。以下是用 HTTPS 反向代理转发到本机 8787 端口的示例。
 

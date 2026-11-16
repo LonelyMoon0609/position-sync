@@ -81,19 +81,23 @@ function tileLayer(layer, onFailure) {
   });
   layer.addTo(map);
 }
-tileLayer(carto, () => {
-  carto.off('tileerror');
+function switchBasemap() {
+  if (!map.hasLayer(carto)) return;
+  carto.off();
   map.removeLayer(carto);
   tileLayer(L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: osmCredit,
   }), () => { el('map-warning').hidden = false; });
-});
+  setTimeout(() => { if (!tileSuccesses) el('map-warning').hidden = false; }, 8_000);
+}
+tileLayer(carto, switchBasemap);
+setTimeout(() => { if (!tileSuccesses) switchBasemap(); }, 5_000);
 
 const layers = L.layerGroup().addTo(map);
 new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(el('map'));
 function devices() { return code ? (room?.devices || []) : demoDevices; }
 function color(device) {
-  const position = demoDevices.indexOf(device);
+  const position = demoDevices.findIndex(sample => sample.id === device.id);
   return colors[position < 0 ? parseInt(device.id.slice(0, 8), 16) % colors.length : position];
 }
 function positionTime(at) {
