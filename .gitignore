@@ -1,0 +1,9 @@
+data/
+*.sqlite*
+release/
+dist/
+.android-build/
+*.jks
+*.keystore
+.env
+*.log

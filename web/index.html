@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c2d">
+  <title>位置同步</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="位置同步首页">
+      <span class="brand-icon" aria-hidden="true"><i></i></span>
+      <span>位置同步 <small>LOCATION SYNC</small></span>
+    </a>
+    <div class="top-actions">
+      <span id="connection" class="connection"><i></i><span>演示模式</span></span>
+      <button id="space-button" class="primary" type="button">连接设备 <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar" aria-label="设备与共享设置">
+      <section class="workspace">
+        <div class="section-label"><span class="section-line"></span> 共享空间</div>
+        <h1 id="room-name">香港位置演示</h1>
+        <p id="room-description">以下是模拟设备和轨迹。连接自己的设备后，即可查看实际位置。</p>
+      </section>
+
+      <section class="devices" aria-labelledby="device-heading">
+        <div class="section-heading">
+          <h2 id="device-heading">设备列表</h2>
+          <span class="count" id="device-count">0</span>
+        </div>
+        <div id="device-list" class="device-list"></div>
+      </section>
+
+      <section class="sharing" aria-labelledby="sharing-heading">
+        <div class="share-heading">
+          <div class="share-symbol" aria-hidden="true">◎</div>
+          <div><h2 id="sharing-heading">本机位置共享</h2><p id="platform-name">网页端</p></div>
+          <span id="sharing-indicator" class="small-dot" aria-hidden="true"></span>
+        </div>
+        <label id="device-field" class="field" hidden>设备名称<input id="device-name" maxlength="40" autocomplete="off" placeholder="例如 我的手机"></label>
+        <p id="share-message" role="status">加入空间后，可选择共享本机位置。</p>
+        <button id="location-button" class="secondary full" type="button" disabled>开始共享</button>
+      </section>
+    </aside>
+
+    <section class="map-area" aria-label="位置地图">
+      <header class="map-heading">
+        <div><h2>设备地图</h2><p id="map-subtitle">最后位置与近 12 小时轨迹</p></div>
+        <button id="fit-button" class="secondary" type="button" title="将可见设备和轨迹缩放到地图范围">
+          <span class="fit-icon" aria-hidden="true"></span> 全部定位
+        </button>
+      </header>
+      <div class="map-stage">
+        <div id="map" aria-label="可缩放和拖动的设备位置地图"></div>
+        <div id="map-warning" class="map-warning" hidden>底图暂不可用，仍可查看位置与轨迹。</div>
+        <button id="track-button" class="layer-toggle" type="button" aria-pressed="true"><span class="route-icon" aria-hidden="true">⌁</span> 显示轨迹</button>
+      </div>
+      <footer class="map-footer">
+        <span><i class="legend-dot"></i> 最后位置</span>
+        <span><i class="legend-route"></i> 近 12 小时轨迹</span>
+        <span id="map-time">演示数据</span>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="space-dialog">
+    <div class="dialog-top">
+      <h2 id="dialog-title">连接设备</h2>
+      <button id="close-dialog" type="button" class="icon-button" aria-label="关闭">×</button>
+    </div>
+    <div id="join-options">
+      <p class="dialog-intro">在各设备访问同一个服务器，再使用同一个邀请代码加入空间。</p>
+      <form id="join-form">
+        <label class="field">邀请代码<input id="join-code" placeholder="粘贴邀请代码" autocomplete="off" spellcheck="false" required></label>
+        <button class="primary full" type="submit">加入空间</button>
+      </form>
+      <form id="create-form">
+        <label class="field">新空间名称<input id="create-name" maxlength="40" placeholder="例如 家人位置" required></label>
+        <button class="secondary full" type="submit">创建空间</button>
+      </form>
+    </div>
+    <div id="invite-options" hidden>
+      <p class="dialog-intro">持有邀请代码的设备可以查看本空间的位置和轨迹。请只发给信任的人。</p>
+      <label class="field">邀请代码<input id="invite-code" readonly spellcheck="false"></label>
+      <button id="copy-code" class="primary full" type="button">复制邀请代码</button>
+      <button id="leave-room" class="secondary full" type="button">退出此设备</button>
+    </div>
+    <p id="dialog-message" class="dialog-message" role="status"></p>
+  </dialog>
+</body>
+</html>
