@@ -150,7 +150,13 @@ function renderMap() {
     if (!last) continue;
     const hue = color(device);
     if (showTracks) {
-      const route = timeline(track).filter(segment => segment.length > 1);
+      const segments = timeline(track);
+      for (const segment of segments.filter(segment => segment.length === 1)) {
+        L.circleMarker(segment[0], {
+          radius: 4, color: hue, fillColor: '#fff', fillOpacity: .9, weight: 2, interactive: false,
+        }).addTo(layers);
+      }
+      const route = segments.filter(segment => segment.length > 1);
       if (route.length) {
         L.polyline(route, { color: '#fff', weight: 8, opacity: .86, interactive: false }).addTo(layers);
         L.polyline(route, { color: hue, weight: 4, dashArray: '6 5', interactive: false }).addTo(layers);
