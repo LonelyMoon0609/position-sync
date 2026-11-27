@@ -5,7 +5,7 @@
 ## 使用方法
 
 1. 在网页点击「连接设备」→「创建空间」。打开「空间邀请」，复制邀请代码。
-2. 安装 [Android APK](release/PositionSync-Android.apk)。在 Windows x64 上完整解压 [Windows 客户端](release/PositionSync-Windows-x64.zip)，再运行 `PositionSync.exe`。Windows 客户端使用 Microsoft Edge WebView2 Runtime。
+2. 安装 Android APK（参见下文「验证和重新打包」）。在 Windows x64 上完整解压 [Windows 客户端](release/PositionSync-Windows-x64.zip)，再运行 `PositionSync.exe`。Windows 客户端使用 Microsoft Edge WebView2 Runtime。
 3. 三端访问同一个服务器。点击「连接设备」→「加入空间」，粘贴同一个邀请代码。设备加入后即可查看。只有需要上报位置的设备才要填写名称、点击「开始共享」并授予定位权限。
 4. 点击设备名称定位到地图位置。点击「显示轨迹」切换最近 12 小时的轨迹，「全部定位」可同时查看所有设备。
 
