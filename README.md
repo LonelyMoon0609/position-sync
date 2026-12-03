@@ -50,3 +50,7 @@ SQLite 版和托管版的数据库独立。需要互查的设备必须连接同�
 - `node scripts/verify-api.mjs` 验证三种设备类型、空间隔离、服务器重启和过期记录。
 - Android 使用 JDK 17、Android SDK Platform 35、Build Tools 35.0.1 执行 `scripts/build-android.ps1`。本机签名密钥保存在当前用户的 LocalAppData 下，重新安装更新时使用同一密钥签名。
 - Windows 从已解压的 WebView2 SDK NuGet 包获取 DLL，执行 `scripts/build-windows.ps1`。压缩包包含运行所需的客户端 DLL。
+
+## 开源许可
+
+本项目有权授权的原创源代码采用 [MIT 许可证](LICENSE)。`web/vendor/` 中的 Leaflet 代码和素材沿用 [BSD 2-Clause 许可证](web/vendor/LICENSE)。
